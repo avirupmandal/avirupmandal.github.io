@@ -75,7 +75,7 @@ a:active {
 
 <p><b>R.Shvetank Reddy</b> (Jul–Dec 2026)</p>
 
-<p><b>T.G.Sasi Kiran</b> (Jul–Dec 2025)</p>
+<p><b>T.G.Sasi Kiran</b> (Jul–Dec 2026)</p>
 
 <p><b>Vishesh Srivastava</b> (Jul–Dec 2025)</p>
 
