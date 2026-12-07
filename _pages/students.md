@@ -73,9 +73,9 @@ a:active {
 
 <h2>OELP Students</h2>
 
-<p><b>R.Shvetank Reddy</b> (Jul–Dec 2026)</p>
+<p><b>R Shvetank Reddy</b> (Jul–Dec 2026)</p>
 
-<p><b>T.G.Sasi Kiran</b> (Jul–Dec 2026)</p>
+<p><b>T G Sasi Kiran</b> (Jul–Dec 2026)</p>
 
 <p><b>Vishesh Srivastava</b> (Jul–Dec 2025)</p>
 
