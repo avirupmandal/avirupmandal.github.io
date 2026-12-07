@@ -59,6 +59,8 @@ a:active {
 
 <h2>B.Tech Students</h2>
 
+<p><b>Gaureesh J R</b> (Jul-Dec 2026)</p>
+
 <p><b>Sathish K</b> (Jan-May 2026)</p>
 
 <p><b>Nandhana Sunil</b> (2025–2026)</p>
@@ -70,6 +72,10 @@ a:active {
 <p><b>Ummanavena Supraja</b> (2024–2025)</p>
 
 <h2>OELP Students</h2>
+
+<p><b>R.Shvetank Reddy</b> (Jul–Dec 2026)</p>
+
+<p><b>T.G.Sasi Kiran</b> (Jul–Dec 2025)</p>
 
 <p><b>Vishesh Srivastava</b> (Jul–Dec 2025)</p>
 
