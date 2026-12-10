@@ -1,4 +1,4 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#4169e1"/>
-  <text x="32" y="43" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="30" font-weight="700" fill="#ffffff" letter-spacing="-1">AM</text>
+  <rect width="64" height="64" rx="14" fill="#3549c9"/>
+  <path fill="#fcfbf8" d="M14.55 34.61V33.39H23.16V34.61ZM27.42 39.45 29.32 40.14V40.63H21.47V40.14L23.61 39.47L17.95 26.17L18.58 26.09L13.33 39.47L15.42 40.14V40.63H10V40.14L11.93 39.46L18.51 23.23H20.37ZM51.98 39.44 54 40.14V40.63H46.28V40.14L48.35 39.53L47.3 25.45L47.48 25.48L41.29 40.77H39.46L33.09 25.59L33.28 25.56L32.43 39.48L34.51 40.14V40.63H29.11V40.14L31.14 39.48L32.14 24.72L30.01 23.87V23.37H36.06L41.75 37.14L41.42 37.13L47.01 23.37H52.85V23.87L50.78 24.53Z"/>
 </svg>

@@ -1,0 +1,137 @@
+/* ==========================================================================
+   Design tokens: fonts and colours
+   --------------------------------------------------------------------------
+   Imported right after the theme's _variables.scss, so every theme partial
+   (base, masthead, sidebar, footer, ...) picks these values up. Change the
+   look of the whole site here; _custom.scss holds the page-level rules.
+   ========================================================================== */
+
+/* Self-hosted web fonts (assets/fonts/, SIL Open Font License)
+   - Inter:       body text and UI
+   - Newsreader:  headings, name, site title
+   - Noto Serif Bengali: only the glyphs of the Bengali name in the site title
+   ========================================================================== */
+
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url("../fonts/inter-latin.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Inter";
+  font-style: italic;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url("../fonts/inter-latin-italic.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Newsreader";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("../fonts/newsreader-latin.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Noto Serif Bengali";
+  font-style: normal;
+  font-weight: 400 700; // a single weight (500); the range stops faux bold
+  font-display: swap;
+  src: url("../fonts/noto-serif-bengali-title.woff2") format("woff2");
+  unicode-range: U+0980-09FF;
+}
+
+/* Typefaces
+   ========================================================================== */
+
+$sans-serif          : "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+$serif               : "Newsreader", "Noto Serif Bengali", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+$sans-serif-narrow   : $sans-serif;
+$global-font-family  : $sans-serif;
+$header-font-family  : $serif;
+$caption-font-family : $serif;
+
+/* Colours
+   --------------------------------------------------------------------------
+   Two palettes, emitted as CSS custom properties (var(--ink), ...) by
+   _custom.scss: light (warm paper, blue-black ink, deep indigo accent) and
+   dark (blue-black night, warm off-white text, soft periwinkle accent).
+   The site follows the visitor's system setting; the sun/moon button in
+   the top bar overrides it (stored in localStorage, see head/custom.html).
+   ========================================================================== */
+
+$palette-light: (
+  bg                 : #fcfbf8,
+  surface            : #ffffff,                 // drop-down menus
+  ink                : #161b2e,                 // headings, bold names, titles
+  text               : #3b4255,                 // body text
+  muted              : #6a7184,                 // secondary lines, nav, sidebar
+  faint              : #9298a6,                 // footer
+  icon               : #8d92a0,                 // sidebar icons
+  border             : #e7e3da,                 // warm hairline
+  accent             : #3549c9,                 // indigo
+  accent-strong      : #24339a,                 // link hover
+  accent-tint        : rgba(53, 73, 201, 0.09), // link hover background
+  selection          : rgba(53, 73, 201, 0.18),
+  avatar-ring        : rgba(53, 73, 201, 0.25),
+  shadow             : rgba(22, 27, 46, 0.08),
+  badge-fg           : #7a4a06,
+  badge-bg           : #fbf0d9,
+  badge-border       : #ecd6a4,
+  badge-hover-fg     : #5a3500,
+  badge-hover-bg     : #f7e4bb,
+  badge-hover-border : #dfbf78,
+  note               : #2f7a4f
+);
+
+$palette-dark: (
+  bg                 : #11131a,
+  surface            : #191c25,
+  ink                : #ecebe6,
+  text               : #c3c6cf,
+  muted              : #8f95a3,
+  faint              : #6b7180,
+  icon               : #6f7584,
+  border             : #262a35,
+  accent             : #8f9dff,
+  accent-strong      : #b7c0ff,
+  accent-tint        : rgba(143, 157, 255, 0.12),
+  selection          : rgba(143, 157, 255, 0.28),
+  avatar-ring        : rgba(143, 157, 255, 0.35),
+  shadow             : rgba(0, 0, 0, 0.45),
+  badge-fg           : #f1c977,
+  badge-bg           : rgba(241, 201, 119, 0.1),
+  badge-border       : rgba(241, 201, 119, 0.28),
+  badge-hover-fg     : #f7d993,
+  badge-hover-bg     : rgba(241, 201, 119, 0.18),
+  badge-hover-border : rgba(241, 201, 119, 0.45),
+  note               : #79c79a
+);
+
+@mixin palette($palette) {
+  @each $name, $value in $palette {
+    --#{$name}: #{$value};
+  }
+}
+
+/* The theme's own SCSS needs plain colours; give it the light palette
+   (the dark palette is applied over it with custom properties). */
+
+$ink                 : map-get($palette-light, ink);
+$text-color          : map-get($palette-light, text);
+$muted-text-color    : map-get($palette-light, muted);
+$background-color    : map-get($palette-light, bg);
+$body-color          : $background-color;
+$border-color        : map-get($palette-light, border);
+$accent-color        : map-get($palette-light, accent);
+
+$primary-color       : $muted-text-color;
+$link-color          : $accent-color;
+$link-color-hover    : map-get($palette-light, accent-strong);
+$link-color-visited  : $accent-color;
+$masthead-link-color : $muted-text-color;
+$masthead-link-color-hover : $ink;

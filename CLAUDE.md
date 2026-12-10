@@ -27,7 +27,8 @@ All content is **hand-written HTML inside `_pages/*.md`**. There are no collecti
 - Every page uses the default `single` layout with `title: ""`, so no visible `<h1>`. `_includes/seo.html` builds the browser-tab title from `excerpt`, so keep each page's `excerpt` equal to its nav label.
 - The top nav is `_data/navigation.yml`. `_includes/masthead.html` adds `class="active"` to the current page's link.
 - The sidebar profile and the JSON-LD Person data come from the `author:` block in `_config.yml`. `site.description` is the meta description for every page.
-- All page styling lives in **`_sass/_custom.scss`**, which `assets/css/main.scss` imports. Don't add per-page `<style>` blocks. The theme's own SCSS in `_sass/` is left untouched.
+- Fonts and colours are design tokens in **`_sass/_theme.scss`**, imported right after the theme's `_variables.scss`, so they override it everywhere: Inter for body text, Newsreader for headings and the name, and two colour palettes, `$palette-light` and `$palette-dark`. `_custom.scss` turns them into CSS custom properties, so page styles must use `var(--ink)`, `var(--accent)` and so on, never fixed colours, or dark mode breaks. Dark mode follows the visitor's system setting. The sun/moon button in `_includes/masthead.html` overrides it and saves the choice in `localStorage`. The inline script in `_includes/head/custom.html` applies the saved choice before the page paints. Keep that script free of `//` comments, because the compress layout joins its lines. The fonts are self-hosted in `assets/fonts/` (OFL licences sit beside them), so no Google Fonts request is made. `noto-serif-bengali-title.woff2` contains only the glyphs of the Bengali name in `site.title`. If that name changes, re-download the font with the matching `&text=` subset.
+- Page-level styling lives in **`_sass/_custom.scss`**, which `assets/css/main.scss` imports. Don't add per-page `<style>` blocks. The theme's own SCSS in `_sass/` is left untouched.
 - `body_class: prose` in a page's front matter gives it justified paragraphs (home and hobbies use it).
 - PDFs live in `files/`. Never delete anything there. Pages link to them as `../files/NAME.pdf`.
 - **Hidden notes go in `{% comment %}…{% endcomment %}`**, never in `<!-- -->`. HTML comments are published in the page source.
@@ -35,7 +36,7 @@ All content is **hand-written HTML inside `_pages/*.md`**. There are no collecti
 
 ### Entry conventions (copy the existing pattern)
 
-A publication in `_pages/publications.md` is one `<p>` block, newest first. `<med>` is a custom inline tag for the secondary lines. Links inside it render as RoyalBlue `[Paper]`-style links.
+A publication in `_pages/publications.md` is one `<p>` block, newest first. `<med>` is a custom inline tag for the secondary lines. Links inside it render as indigo `[Paper]`-style links.
 
 ```html
 <p>

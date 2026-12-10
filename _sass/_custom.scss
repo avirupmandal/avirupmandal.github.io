@@ -1,14 +1,320 @@
 /* ==========================================================================
    Site-specific styles
    --------------------------------------------------------------------------
-   One shared stylesheet for every content page (this replaces the <style>
-   block that used to be copied at the top of each page in _pages/).
+   One shared stylesheet for every content page. Fonts and the light / dark
+   palettes are defined in _theme.scss; colours here are always var(--name)
+   so both palettes work.
    ========================================================================== */
 
-$accent-color: #4169e1; // RoyalBlue
-$accent-color-dark: #2a4db5;
-$accent-tint: rgba($accent-color, 0.1);
-$muted-text-color: mix(#fff, $text-color, 15%);
+/* Palettes
+   ========================================================================== */
+
+:root {
+  @include palette($palette-light);
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    @include palette($palette-dark);
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme="dark"] {
+  @include palette($palette-dark);
+  color-scheme: dark;
+}
+
+/* Base
+   ========================================================================== */
+
+::selection {
+  color: var(--ink);
+  background: var(--selection);
+}
+
+html {
+  background-color: var(--bg);
+}
+
+body {
+  color: var(--text);
+  background-color: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+b,
+strong {
+  font-weight: 600;
+}
+
+a:focus {
+  outline-color: var(--accent);
+}
+
+/* Masthead / top navigation
+   ========================================================================== */
+
+.masthead {
+  background-color: var(--bg);
+  border-bottom-color: var(--border);
+}
+
+/* The nav and the theme button sit side by side; the nav's overflow script
+   measures the nav itself, so the button never gets pushed into the menu. */
+.masthead__menu {
+  display: flex;
+  align-items: center;
+}
+
+#site-nav {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.greedy-nav {
+  background: var(--bg);
+
+  a {
+    font-size: 0.82rem;
+    font-weight: 450;
+    letter-spacing: 0.01em;
+    color: var(--muted);
+    transition: color 0.2s ease;
+
+    &:hover {
+      color: var(--ink);
+    }
+  }
+
+  /* Site title: the name, set in the serif */
+  .visible-links li:first-child a {
+    font-family: $serif;
+    font-size: 1.3rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+
+    &:before {
+      display: none; // no hover bar under the name
+    }
+  }
+
+  /* The Bengali name: lighter and smaller, hidden on narrow screens */
+  .site-title__alt {
+    margin-left: 0.3em;
+    font-size: 0.8em;
+    font-weight: 500;
+    color: var(--muted);
+
+    @include breakpoint(max-width $medium) {
+      display: none;
+    }
+  }
+
+  /* Hover and current-page bar: thin accent line */
+  .visible-links a:before {
+    height: 2px;
+    bottom: 0.15rem;
+    border-radius: 2px;
+    background: var(--accent);
+  }
+
+  .visible-links a.active,
+  .hidden-links a.active {
+    color: var(--ink);
+  }
+
+  .visible-links a.active:before {
+    -webkit-transform: scaleX(1);
+        -ms-transform: scaleX(1);
+            transform: scaleX(1);
+  }
+
+  /* Overflow menu (narrow screens): plain "hamburger", no box */
+  button {
+    background-color: transparent;
+  }
+
+  .navicon,
+  .navicon:before,
+  .navicon:after {
+    background: var(--ink);
+  }
+
+  .close .navicon {
+    background: transparent;
+  }
+
+  .hidden-links {
+    background: var(--surface);
+    border-color: var(--border);
+    box-shadow: 0 8px 24px var(--shadow);
+
+    &:before {
+      border-color: var(--border) transparent;
+    }
+
+    &:after {
+      border-color: var(--surface) transparent;
+    }
+
+    li {
+      border-bottom-color: var(--border);
+    }
+
+    a:hover {
+      color: var(--ink);
+      background: var(--accent-tint);
+    }
+  }
+}
+
+/* Light / dark switch: shows a moon in light mode, a sun in dark mode */
+.theme-toggle {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.1rem;
+  height: 2.1rem;
+  margin-left: 0.75rem;
+  padding: 0;
+  color: var(--muted);
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+
+  &:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+    background-color: var(--accent-tint);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  svg {
+    width: 1rem;
+    height: 1rem;
+  }
+
+  .icon-sun {
+    display: none;
+  }
+}
+
+@mixin dark-toggle-icons {
+  .theme-toggle .icon-moon {
+    display: none;
+  }
+
+  .theme-toggle .icon-sun {
+    display: block;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    @include dark-toggle-icons;
+  }
+}
+
+:root[data-theme="dark"] {
+  @include dark-toggle-icons;
+}
+
+/* Sidebar
+   ========================================================================== */
+
+.author__avatar img {
+  padding: 0 !important;
+  border: 0 !important;
+  box-shadow: 0 0 0 1px var(--border), 0 0 0 6px var(--bg), 0 0 0 7px var(--avatar-ring);
+}
+
+.sidebar .author__name {
+  margin-top: 0.6em;
+  font-family: $serif;
+  font-size: 1.35rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.author__bio {
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.author__urls {
+  color: var(--muted);
+  background: var(--surface);
+  border-color: var(--border);
+  box-shadow: 0 8px 24px var(--shadow);
+
+  @include breakpoint($large) {
+    background: transparent;
+    box-shadow: none;
+  }
+
+  &:before {
+    border-color: var(--border) transparent;
+  }
+
+  &:after {
+    border-color: var(--surface) transparent;
+  }
+
+  li {
+    font-size: 0.78rem;
+  }
+
+  a {
+    font-size: 0.78rem;
+    transition: color 0.2s ease;
+
+    &:hover {
+      color: var(--accent);
+      text-decoration: none;
+    }
+  }
+
+  .fa,
+  .fas,
+  .fab,
+  .ai {
+    color: var(--icon);
+  }
+
+  a:hover .fa,
+  a:hover .fas,
+  a:hover .fab,
+  a:hover .ai {
+    color: var(--accent);
+  }
+}
+
+.author__urls-wrapper .btn--inverse {
+  color: var(--ink) !important;
+  background-color: transparent;
+  border-color: var(--border) !important;
+  border-radius: 999px;
+
+  &:hover {
+    color: var(--accent) !important;
+    background-color: var(--accent-tint);
+    border-color: var(--accent) !important;
+  }
+}
 
 /* Content pages
    ========================================================================== */
@@ -16,64 +322,94 @@ $muted-text-color: mix(#fff, $text-color, 15%);
 .page__content {
   p,
   li {
-    font-size: 0.9rem;
-    line-height: 1.6;
+    font-size: 0.88rem;
+    line-height: 1.65;
   }
 
   p {
-    margin-bottom: 0.9em;
+    margin-bottom: 1.1em;
   }
 
-  /* Section headings ("Experience", "Selected Publications", ...) */
+  b,
+  strong {
+    color: var(--ink);
+  }
+
+  /* Section headings ("Experience", "Selected Publications", ...):
+     serif, with a hairline running out to the right */
   h2 {
-    margin: 1.75em 0 0.75em;
-    padding-bottom: 0.3em;
-    font-size: 1.2rem;
-    border-bottom: 1px solid $border-color;
+    display: flex;
+    align-items: center;
+    gap: 0.75em;
+    margin: 2.2em 0 1em;
+    padding-bottom: 0;
+    font-family: $serif;
+    font-size: 1.45rem;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    border-bottom: 0;
+
+    &:after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
 
     &:first-child {
       margin-top: 0;
     }
   }
 
-  /* Links: RoyalBlue text, no underline; a soft highlight appears on hover */
+  h1,
+  h3 {
+    font-family: $serif;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  /* Links: accent text, no underline; a soft highlight appears on hover */
   a {
-    color: $accent-color;
+    color: var(--accent);
     font-weight: 500;
     text-decoration: none;
     border-radius: 3px;
     transition: color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
 
     &:visited {
-      color: $accent-color;
+      color: var(--accent);
     }
 
     &:hover,
     &:focus {
-      color: $accent-color-dark;
+      color: var(--accent-strong);
       text-decoration: none;
-      background-color: $accent-tint;
-      box-shadow: 0 0 0 2px $accent-tint; // pads the highlight without shifting text
+      background-color: var(--accent-tint);
+      box-shadow: 0 0 0 2px var(--accent-tint); // pads the highlight without shifting text
     }
 
     &:focus-visible {
-      outline: 2px solid $accent-color;
+      outline: 2px solid var(--accent);
       outline-offset: 2px;
     }
   }
 
   /* <med> holds an entry's secondary line(s): authors, venue, links */
   med {
-    font-size: 0.85rem;
-    color: $muted-text-color;
+    font-size: 0.82rem;
+    line-height: 1.7;
+    color: var(--muted);
 
     b {
-      color: $text-color;
+      color: var(--text);
     }
 
     /* [Project Page] [Paper] [Supplementary] ... */
     a {
-      color: $accent-color;
+      color: var(--accent);
+      font-size: 0.78rem;
+      letter-spacing: 0.01em;
     }
   }
 
@@ -82,26 +418,27 @@ $muted-text-color: mix(#fff, $text-color, 15%);
   .badge {
     display: inline-block;
     margin-left: 0.35em;
-    padding: 0.05em 0.6em;
-    font-size: 0.7rem;
+    padding: 0.05em 0.65em;
+    font-size: 0.68rem;
     font-weight: 600;
     line-height: 1.6;
+    letter-spacing: 0.01em;
     vertical-align: 0.1em;
     white-space: nowrap;
-    color: #7a4b00;
-    background: #fff4d6;
-    border: 1px solid #f0d58f;
+    color: var(--badge-fg);
+    background: var(--badge-bg);
+    border: 1px solid var(--badge-border);
     border-radius: 999px;
 
     &:visited {
-      color: #7a4b00;
+      color: var(--badge-fg);
     }
 
     &:hover,
     &:focus {
-      color: #5c3800;
-      background: #ffe9ad;
-      border-color: #e5c060;
+      color: var(--badge-hover-fg);
+      background: var(--badge-hover-bg);
+      border-color: var(--badge-hover-border);
       text-decoration: none;
       box-shadow: none;
     }
@@ -109,7 +446,7 @@ $muted-text-color: mix(#fff, $text-color, 15%);
 
   /* Short highlighted remark, e.g. "(Specially selected for ...)" */
   .note {
-    color: #2e7d32;
+    color: var(--note);
   }
 
   /* Compact multi-column list of names (Students page) */
@@ -123,40 +460,40 @@ $muted-text-color: mix(#fff, $text-color, 15%);
       margin: 0;
     }
   }
+
+  hr {
+    border: 0;
+    border-top: 1px solid var(--border);
+  }
 }
 
 /* Prose pages (front matter: body_class: prose): justified paragraphs */
 .prose .page__content p {
+  font-size: 0.92rem;
+  line-height: 1.75;
   text-align: justify;
   text-justify: inter-word;
   hyphens: auto;
 }
 
-/* Sidebar
-   ========================================================================== */
-
-.author__urls a:hover {
-  color: $accent-color;
-}
-
-/* Top navigation: mark the current page
-   ========================================================================== */
-
-.greedy-nav .visible-links a.active,
-.greedy-nav .hidden-links a.active {
-  color: $text-color;
-}
-
-.greedy-nav .visible-links a.active:before {
-  background: $accent-color;
-  -webkit-transform: scaleX(1);
-      -ms-transform: scaleX(1);
-          transform: scaleX(1);
-}
-
 /* Footer
    ========================================================================== */
 
-.page__footer-copyright a {
-  color: inherit;
+.page__footer {
+  color: var(--faint);
+  background-color: transparent;
+  border-top: 1px solid var(--border);
+}
+
+.page__footer-copyright {
+  letter-spacing: 0.01em;
+
+  a {
+    color: inherit;
+    transition: color 0.2s ease;
+
+    &:hover {
+      color: var(--accent);
+    }
+  }
 }

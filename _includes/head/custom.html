@@ -5,7 +5,35 @@
 <link rel="icon" type="image/svg+xml" href="{{ base_path }}/images/favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="{{ base_path }}/images/favicon-32x32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="{{ base_path }}/images/apple-touch-icon.png">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#fcfbf8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#11131a" media="(prefers-color-scheme: dark)">
+
+{% comment %}
+  Light / dark mode. Without a saved choice the CSS follows the system
+  setting; the masthead button saves an explicit choice in localStorage.
+  This runs before the page is drawn, so there is no flash of the wrong
+  theme. (Keep it free of // comments: the compress layout joins lines.)
+{% endcomment %}
+<script>
+  (function () {
+    var root = document.documentElement, key = "theme";
+    try {
+      var saved = localStorage.getItem(key);
+      if (saved === "dark" || saved === "light") { root.setAttribute("data-theme", saved); }
+    } catch (e) {}
+    document.addEventListener("click", function (event) {
+      if (!event.target.closest || !event.target.closest(".theme-toggle")) { return; }
+      var current = root.getAttribute("data-theme") ||
+        (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      var next = current === "dark" ? "light" : "dark";
+      root.setAttribute("data-theme", next);
+      try { localStorage.setItem(key, next); } catch (e) {}
+    });
+  })();
+</script>
+
+<link rel="preload" href="{{ base_path }}/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ base_path }}/assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
 
 <link rel="stylesheet" href="{{ base_path }}/assets/css/academicons.css">
 
