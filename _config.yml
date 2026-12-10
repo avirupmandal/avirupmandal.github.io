@@ -10,7 +10,7 @@ locale                   : "en-US"
 title                    : "Avirup Mandal অভিরূপ মণ্ডল"
 title_separator          : "-"
 name                     : &name "Avirup Mandal"
-description              : &description "personal description"
+description              : &description "Avirup Mandal is an Assistant Professor of Computer Science and Engineering at IIT Palakkad, working on computer graphics, geometry processing, computer vision, and haptics."
 url                      : https://avirupmandal.github.io # the base hostname & protocol for your site e.g. "https://mmistakes.github.io"
 baseurl                  : "" # the subpath of your site, e.g. "/blog"
 repository               : "avirupmandal/avirupmandal.github.io"
@@ -19,7 +19,6 @@ breadcrumbs              : false # true, false (default)
 words_per_minute         : 160
 future                   : true
 read_more                : "disabled" # if enabled, adds "Read more" links to excerpts
-talkmap_link             : false #change to true to add link to talkmap on talks page
 comments:
   provider               : # false (default), "disqus", "discourse", "facebook", "google-plus", "staticman", "custom"
   disqus:
@@ -62,7 +61,7 @@ facebook:
   username               :
   app_id                 :
   publisher              :
-og_image                 :  # Open Graph/Twitter default site image
+og_image                 : "avirupm-biopic-circular-2-removebg-Edited.png" # Open Graph/Twitter default site image (in /images/)
 # For specifying social profiles
 # - https://developers.google.com/structured-data/customize/social-profiles
 social:
@@ -73,7 +72,7 @@ social:
 
 # Analytics
 analytics:
-  provider               :  "google-universal" # false (default), "google", "google-universal", "custom"
+  provider               : false # false (default), "google", "google-universal", "custom" (set a tracking_id below before enabling)
   google:
     tracking_id          :
 
@@ -124,6 +123,11 @@ include:
   - files
 exclude:
   - "*.sublime-project"
+  - CLAUDE.md
+  - README.md
+  - Gemfile.lock
+  - preview.sh
+  - .claude
   - "*.sublime-workspace"
   - .asset-cache
   - .bundle
@@ -173,22 +177,6 @@ kramdown:
   enable_coderay: false
 
 
-# Collections
-collections:
-  teaching:
-    output: true
-    permalink: /:collection/:path/
-  publications:
-    output: true
-    permalink: /:collection/:path/
-  portfolio:
-    output: true
-    permalink: /:collection/:path/
-  talks:
-    output: true
-    permalink: /:collection/:path/
-
-
 # Defaults
 defaults:
   # _posts
@@ -225,18 +213,12 @@ timezone: Asia/Kolkata # http://en.wikipedia.org/wiki/List_of_tz_database_time_z
 
 # Plugins
 plugins:
-  - jekyll-paginate
   - jekyll-sitemap
-  - jekyll-gist
-  - jekyll-feed
   - jekyll-redirect-from
 # mimic GitHub Pages with --safe
 whitelist:
-  - jekyll-paginate
   - jekyll-sitemap
-  - jekyll-gist
-  - jekyll-feed
-  - jemoji
+  - jekyll-redirect-from
 
 
 # Archives

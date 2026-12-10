@@ -1,31 +1,121 @@
-A Github Pages template for academic websites. This was forked (then detached) by [Stuart Geiger](https://github.com/staeiou) from the [Minimal Mistakes Jekyll Theme](https://mmistakes.github.io/minimal-mistakes/), which is © 2016 Michael Rose and released under the MIT License. See LICENSE.md.
+# avirupmandal.github.io
 
-I think I've got things running smoothly and fixed some major bugs, but feel free to file issues or make pull requests if you want to improve the generic template / theme.
+Source of [avirupmandal.github.io](https://avirupmandal.github.io), the academic homepage of Avirup Mandal (IIT Palakkad).
+It is a Jekyll site built on the [Academic Pages](https://github.com/academicpages/academicpages.github.io) template,
+which is based on the [Minimal Mistakes](https://mmistakes.github.io/minimal-mistakes/) theme (MIT licensed, see `LICENSE`).
+GitHub Pages rebuilds the live site on every push to `main`. There is no separate build or deploy step.
 
-### Note: if you are using this repo and now get a notification about a security vulnerability, delete the Gemfile.lock file. 
+## Workflow
 
-# Instructions
+1. Edit the page you need (see [Where things are](#where-things-are)).
+2. Preview it locally with `./preview.sh` and check it in the browser.
+3. When it looks right, commit and push:
+   ```bash
+   git add <changed files>
+   git commit -m "updated students list"
+   git push
+   ```
+   The live site updates a minute or two after the push.
 
-1. Register a GitHub account if you don't have one and confirm your e-mail (required!)
-1. Fork [this repository](https://github.com/academicpages/academicpages.github.io) by clicking the "fork" button in the top right. 
-1. Go to the repository's settings (rightmost item in the tabs that start with "Code", should be below "Unwatch"). Rename the repository "[your GitHub username].github.io", which will also be your website's URL.
-1. Set site-wide configuration and create content & metadata (see below -- also see [this set of diffs](http://archive.is/3TPas) showing what files were changed to set up [an example site](https://getorg-testacct.github.io) for a user with the username "getorg-testacct")
-1. Upload any files (like PDFs, .zip files, etc.) to the files/ directory. They will appear at https://[your GitHub username].github.io/files/example.pdf.  
-1. Check status by going to the repository settings, in the "GitHub pages" section
-1. (Optional) Use the Jupyter notebooks or python scripts in the `markdown_generator` folder to generate markdown files for publications and talks from a TSV file.
+## Local preview
 
-See more info at https://academicpages.github.io/
+`preview.sh` builds the site with the same Jekyll and plugin versions that GitHub Pages uses
+and serves it on your own machine, so you can check every change before it goes live.
 
-## To run locally (not on GitHub Pages, to serve on your own computer)
+### Requirements
 
-1. Clone the repository and made updates as detailed above
-1. Make sure you have ruby-dev, bundler, and nodejs installed: `sudo apt install ruby-dev ruby-bundler nodejs`
-1. Run `bundle clean` to clean up the directory (no need to run `--force`)
-1. Run `bundle install` to install ruby dependencies. If you get errors, delete Gemfile.lock and try again.
-1. Run `bundle exec jekyll liveserve` to generate the HTML and serve it from `localhost:4000` the local server will automatically rebuild and refresh the pages on change.
+- Ruby (`ruby -v`). Install it with `sudo apt install ruby-full` if it is missing.
+- Python 3, for `--static` and `--compare`.
+- An internet connection the first time, to download the gems.
 
-# Changelog -- bugfixes and enhancements
+### First run
 
-There is one logistical issue with a ready-to-fork template theme like academic pages that makes it a little tricky to get bug fixes and updates to the core theme. If you fork this repository, customize it, then pull again, you'll probably get merge conflicts. If you want to save your various .yml configuration files and markdown files, you can delete the repository and fork it again. Or you can manually patch. 
+```bash
+cd /path/to/avirupmandal.github.io
+./preview.sh --setup
+```
 
-To support this, all changes to the underlying code appear as a closed issue with the tag 'code change' -- get the list [here](https://github.com/academicpages/academicpages.github.io/issues?q=is%3Aclosed%20is%3Aissue%20label%3A%22code%20change%22%20). Each issue thread includes a comment linking to the single commit or a diff across multiple commits, so those with forked repositories can easily identify what they need to patch.
+This installs bundler and the site's gems into `~/.cache/avirupmandal-site`, outside the repository.
+It takes a few minutes and is needed only once, or again after the `Gemfile` changes.
+If the Ruby development headers (`ruby-dev`) are missing, the script fetches a private copy, so no sudo is
+needed. You can also install them yourself with `sudo apt install ruby-dev`.
+
+### Preview modes
+
+| Command | What it does | Open in browser |
+|---|---|---|
+| `./preview.sh` | **Live preview.** The page rebuilds and the browser refreshes on every save. Best while editing. | http://localhost:4000 |
+| `./preview.sh --compare` | **Before / after.** Builds your working copy and the last commit (what is live right now) and serves them side by side. Best for deciding whether to commit. | http://127.0.0.1:4000 (your changes)<br>http://127.0.0.1:4001 (live version) |
+| `./preview.sh --static` | **Final check.** A one-off production build into `_site/`, served with `python3 -m http.server`. This is exactly what GitHub Pages will publish. | http://127.0.0.1:4000 |
+| `./preview.sh --port 8000` | Any of the above on another port (with `--compare`, the live version uses port + 1). | http://127.0.0.1:8000 |
+| `./preview.sh --help` | Show the options. | |
+
+Stop a server with **Ctrl-C**. Servers listen on 127.0.0.1 only, so nobody else on the network can see them.
+The script never runs `git add`, `commit` or `push`.
+
+### Notes
+
+- Changes to `_config.yml` are not picked up by the live preview. Press Ctrl-C and run `./preview.sh` again.
+- The "GitHub Metadata" and "faraday-retry" messages during a build are harmless.
+- `_site/` and `Gemfile.lock` are generated files. They are git-ignored and never need committing.
+
+### Troubleshooting
+
+| Problem | Fix |
+|---|---|
+| `Address already in use` | Another preview is still running. Stop it with Ctrl-C, or use another port, for example `./preview.sh --port 4010`. |
+| Page looks unstyled, or shows old content | Hard-refresh the browser (Ctrl-Shift-R). In live mode, open `localhost`, not `127.0.0.1`. |
+| Gem errors after a system or Ruby upgrade | Reinstall the gems: `rm -rf ~/.cache/avirupmandal-site Gemfile.lock && ./preview.sh --setup` |
+| `Permission denied` when running the script | `chmod +x preview.sh`, or run it as `bash preview.sh`. |
+
+## Where things are
+
+| What | File |
+|---|---|
+| Home page text | `_pages/about.md` |
+| Bio (experience, education, skills) | `_pages/cv.md` |
+| Publications | `_pages/publications.md` |
+| Students | `_pages/students.md` |
+| Teaching | `_pages/teaching.md` |
+| Accolades | `_pages/awards.md` |
+| Talks | `_pages/conference-talks.md` |
+| Contact, Hobbies | `_pages/contact.md`, `_pages/hobbies.md` |
+| Top menu | `_data/navigation.yml` |
+| Sidebar (photo, bio line, profile links), site description | `_config.yml` |
+| Styles for all pages | `_sass/_custom.scss` |
+| PDFs (papers, CV, certificates) | `files/` → served at `/files/NAME.pdf` |
+| Videos | `videos/` |
+| Favicon | `images/favicon.svg`, `images/favicon-32x32.png`, `images/apple-touch-icon.png` |
+
+## Editing content
+
+Each page is hand-written HTML inside a Markdown file. To add an entry, copy an existing block in the same file
+and change the text.
+
+**Publication** (`_pages/publications.md`, newest first):
+
+```html
+<p>
+<b>Paper Title</b><br>
+<med>Co-Author and <b>Avirup Mandal</b>.<br>
+<i>Venue Full Name (ACRONYM). YEAR.</i><br>
+<a href="https://avirupmandal.github.io/project-repo/">[Project Page]</a>
+&nbsp;
+<a href="../files/VENUE_Topic_YEAR.pdf">[Paper]</a>
+</med>
+</p>
+```
+
+- Put the PDF in `files/`.
+- For an award, add a badge after the title:
+  `<a class="badge" href="../files/AWARD.pdf">&#11088; Best Paper Finalist</a>`
+- For a green remark, use `<span class="note"><i>(Specially selected for ...)</i></span>`.
+
+**Student** (`_pages/students.md`): add one line inside the right section's `<div class="people">`:
+
+```html
+<p><b>Name</b> (2026–Present)</p>
+```
+
+**Hidden notes:** anything wrapped in `{% comment %} ... {% endcomment %}` stays in the source but is not published.
+Don't use `<!-- -->` for private notes, because HTML comments appear in the page source that anyone can view.

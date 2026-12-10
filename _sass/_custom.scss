@@ -1,0 +1,162 @@
+/* ==========================================================================
+   Site-specific styles
+   --------------------------------------------------------------------------
+   One shared stylesheet for every content page (this replaces the <style>
+   block that used to be copied at the top of each page in _pages/).
+   ========================================================================== */
+
+$accent-color: #4169e1; // RoyalBlue
+$accent-color-dark: #2a4db5;
+$accent-tint: rgba($accent-color, 0.1);
+$muted-text-color: mix(#fff, $text-color, 15%);
+
+/* Content pages
+   ========================================================================== */
+
+.page__content {
+  p,
+  li {
+    font-size: 0.9rem;
+    line-height: 1.6;
+  }
+
+  p {
+    margin-bottom: 0.9em;
+  }
+
+  /* Section headings ("Experience", "Selected Publications", ...) */
+  h2 {
+    margin: 1.75em 0 0.75em;
+    padding-bottom: 0.3em;
+    font-size: 1.2rem;
+    border-bottom: 1px solid $border-color;
+
+    &:first-child {
+      margin-top: 0;
+    }
+  }
+
+  /* Links: RoyalBlue text, no underline; a soft highlight appears on hover */
+  a {
+    color: $accent-color;
+    font-weight: 500;
+    text-decoration: none;
+    border-radius: 3px;
+    transition: color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+
+    &:visited {
+      color: $accent-color;
+    }
+
+    &:hover,
+    &:focus {
+      color: $accent-color-dark;
+      text-decoration: none;
+      background-color: $accent-tint;
+      box-shadow: 0 0 0 2px $accent-tint; // pads the highlight without shifting text
+    }
+
+    &:focus-visible {
+      outline: 2px solid $accent-color;
+      outline-offset: 2px;
+    }
+  }
+
+  /* <med> holds an entry's secondary line(s): authors, venue, links */
+  med {
+    font-size: 0.85rem;
+    color: $muted-text-color;
+
+    b {
+      color: $text-color;
+    }
+
+    /* [Project Page] [Paper] [Supplementary] ... */
+    a {
+      color: $accent-color;
+    }
+  }
+
+  /* Award / recognition badge next to a title */
+  a.badge,
+  .badge {
+    display: inline-block;
+    margin-left: 0.35em;
+    padding: 0.05em 0.6em;
+    font-size: 0.7rem;
+    font-weight: 600;
+    line-height: 1.6;
+    vertical-align: 0.1em;
+    white-space: nowrap;
+    color: #7a4b00;
+    background: #fff4d6;
+    border: 1px solid #f0d58f;
+    border-radius: 999px;
+
+    &:visited {
+      color: #7a4b00;
+    }
+
+    &:hover,
+    &:focus {
+      color: #5c3800;
+      background: #ffe9ad;
+      border-color: #e5c060;
+      text-decoration: none;
+      box-shadow: none;
+    }
+  }
+
+  /* Short highlighted remark, e.g. "(Specially selected for ...)" */
+  .note {
+    color: #2e7d32;
+  }
+
+  /* Compact multi-column list of names (Students page) */
+  .people {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+    gap: 0.4em 2em;
+    margin-bottom: 1em;
+
+    p {
+      margin: 0;
+    }
+  }
+}
+
+/* Prose pages (front matter: body_class: prose): justified paragraphs */
+.prose .page__content p {
+  text-align: justify;
+  text-justify: inter-word;
+  hyphens: auto;
+}
+
+/* Sidebar
+   ========================================================================== */
+
+.author__urls a:hover {
+  color: $accent-color;
+}
+
+/* Top navigation: mark the current page
+   ========================================================================== */
+
+.greedy-nav .visible-links a.active,
+.greedy-nav .hidden-links a.active {
+  color: $text-color;
+}
+
+.greedy-nav .visible-links a.active:before {
+  background: $accent-color;
+  -webkit-transform: scaleX(1);
+      -ms-transform: scaleX(1);
+          transform: scaleX(1);
+}
+
+/* Footer
+   ========================================================================== */
+
+.page__footer-copyright a {
+  color: inherit;
+}

@@ -1,2 +1,10 @@
+# Jekyll build output and caches
 _site/
+.sass-cache/
+.jekyll-cache/
+.jekyll-metadata
 
+# Local preview (./preview.sh)
+Gemfile.lock
+.bundle/
+vendor/
